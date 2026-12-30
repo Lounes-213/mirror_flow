@@ -6,8 +6,8 @@ branches:
     - main
 
 environment:
-  FLUTTER_HOME: C:\flutter
-  PATH: C:\flutter\bin;$(PATH)
+  FLUTTER_HOME: C:\mf-flutter
+  PATH: C:\mf-flutter\bin;$(PATH)
 
 init:
   # Enable Developer Mode so Flutter Windows plugins can create symlinks.
@@ -15,15 +15,21 @@ init:
 
 install:
   - ps: |
-      $ErrorActionPreference = "Stop"
+      $ErrorActionPreference = "Continue"
       [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-      Write-Host "=== Installing Flutter (stable) ==="
-      git clone --depth 1 -b stable https://github.com/flutter/flutter.git $env:FLUTTER_HOME
+      Write-Host "=== Installing Flutter (stable) to $env:FLUTTER_HOME ==="
+      if (Test-Path "$env:FLUTTER_HOME") { Remove-Item -Recurse -Force "$env:FLUTTER_HOME" }
+      git clone -q --depth 1 -b stable https://github.com/flutter/flutter.git $env:FLUTTER_HOME
+      if ($LASTEXITCODE -ne 0) { throw "Failed to clone Flutter SDK" }
+
+      $env:Path = "$env:FLUTTER_HOME\bin;$env:Path"
       flutter --version
       flutter config --enable-windows-desktop --no-analytics
+      if ($LASTEXITCODE -ne 0) { throw "Failed to enable Windows desktop" }
 
       Write-Host "=== Downloading latest Genymobile/scrcpy (win64) ==="
+      $ErrorActionPreference = "Stop"
       $release = Invoke-RestMethod -Uri "https://api.github.com/repos/Genymobile/scrcpy/releases/latest" -Headers @{ "User-Agent" = "MirrorFlow-AppVeyor" }
       $asset = $release.assets | Where-Object { $_.name -match "win64.*\.zip$" } | Select-Object -First 1
       if (-not $asset) { throw "Could not find win64 zip in latest scrcpy release." }
@@ -37,16 +43,31 @@ install:
 
 build_script:
   - ps: |
-      $ErrorActionPreference = "Stop"
-      flutter pub get
-      flutter analyze --no-fatal-infos
-      flutter test
-      flutter build windows --release
+      $ErrorActionPreference = "Continue"
+      $env:Path = "$env:FLUTTER_HOME\bin;$env:Path"
 
+      Write-Host "=== flutter pub get ==="
+      flutter pub get
+      if ($LASTEXITCODE -ne 0) { throw "flutter pub get failed" }
+
+      Write-Host "=== flutter analyze ==="
+      flutter analyze --no-fatal-infos
+      if ($LASTEXITCODE -ne 0) { throw "flutter analyze failed" }
+
+      Write-Host "=== flutter test ==="
+      flutter test
+      if ($LASTEXITCODE -ne 0) { throw "flutter test failed" }
+
+      Write-Host "=== flutter build windows --release ==="
+      flutter build windows --release
+      if ($LASTEXITCODE -ne 0) { throw "flutter build windows failed" }
+
+      $ErrorActionPreference = "Stop"
       $releaseDir = "build\windows\x64\runner\Release"
       if (-not (Test-Path "$releaseDir\scrcpy\scrcpy.exe")) {
         Copy-Item -Path "tools\windows\scrcpy" -Destination "$releaseDir\scrcpy" -Recurse -Force
       }
+      if (Test-Path "mirror_flow-windows.zip") { Remove-Item -Force "mirror_flow-windows.zip" }
       Compress-Archive -Path "$releaseDir\*" -DestinationPath "mirror_flow-windows.zip" -Force
       Write-Host "Created mirror_flow-windows.zip ($([math]::Round((Get-Item 'mirror_flow-windows.zip').Length / 1MB, 1)) MB)"
 
