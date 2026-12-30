@@ -40,7 +40,6 @@ jobs:
         run: flutter test
 
   build-windows:
-    needs: verify
     if: ${{ github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || github.event.inputs.platform == 'all' || github.event.inputs.platform == 'windows') }}
     runs-on: windows-latest
     steps:
@@ -90,7 +89,6 @@ jobs:
           path: mirror_flow-windows.zip
 
   build-linux:
-    needs: verify
     if: ${{ github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || github.event.inputs.platform == 'all' || github.event.inputs.platform == 'linux') }}
     runs-on: ubuntu-latest
     steps:
@@ -131,7 +129,6 @@ jobs:
           path: mirror_flow-linux.zip
 
   build-macos:
-    needs: verify
     if: ${{ github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || github.event.inputs.platform == 'all' || github.event.inputs.platform == 'macos') }}
     runs-on: macos-latest
     steps:
