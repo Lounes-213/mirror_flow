@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380">
+  <defs>
+    <radialGradient id="ambient" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#2DD4BF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0B0F12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A252E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0F151A" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="flowLine" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="55%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#99F6E4"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#334155" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.7"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#334155" fill-opacity="0.32"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="380" rx="20" fill="#0B0F12"/>
+  <rect width="640" height="380" rx="20" fill="url(#grid)" opacity="0.65"/>
+  <ellipse cx="320" cy="190" rx="270" ry="165" fill="url(#ambient)"/>
+
+  <!-- Floating orbit ring -->
+  <ellipse cx="326" cy="204" rx="224" ry="86" fill="none" stroke="#243038" stroke-width="1.2" stroke-dasharray="5 7"/>
+
+  <!-- Desktop display -->
+  <g transform="translate(248, 74)">
+    <rect width="292" height="196" rx="22" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+    <rect x="14" y="14" width="264" height="168" rx="12" fill="#0B1115" stroke="#1E293B" stroke-width="1"/>
+    <!-- Window chrome dots -->
+    <circle cx="30" cy="28" r="3" fill="#334155"/>
+    <circle cx="42" cy="28" r="3" fill="#334155"/>
+    <circle cx="54" cy="28" r="3" fill="#2DD4BF" fill-opacity="0.75"/>
+    <!-- Inner abstract screen bars -->
+    <rect x="30" y="52" width="128" height="10" rx="5" fill="#1E2D36"/>
+    <rect x="30" y="72" width="84" height="8" rx="4" fill="#15222A"/>
+    <rect x="30" y="96" width="232" height="68" rx="10" fill="#122127" stroke="#2DD4BF" stroke-opacity="0.24" stroke-width="1"/>
+    <path d="M56 146 C94 146, 118 112, 160 112 C194 112, 212 132, 240 120" fill="none" stroke="url(#flowLine)" stroke-width="4" stroke-linecap="round"/>
+    <!-- Stand -->
+    <path d="M122 196 H170 L178 228 H114 Z" fill="#162028"/>
+    <rect x="92" y="226" width="108" height="10" rx="5" fill="#243038"/>
+  </g>
+
+  <!-- Connection signal beam -->
+  <path d="M196 196 C236 196, 250 156, 294 156 C322 156, 338 148, 362 148"
+        fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" opacity="0.14"/>
+  <path d="M196 196 C236 196, 250 156, 294 156 C322 156, 338 148, 362 148"
+        fill="none" stroke="url(#flowLine)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="238" cy="184" r="4" fill="#5EEAD4" opacity="0.85"/>
+  <circle cx="272" cy="161" r="3" fill="#2DD4BF" opacity="0.65"/>
+
+  <!-- Smartphone -->
+  <g transform="translate(106, 108) rotate(-5)">
+    <rect width="108" height="196" rx="22" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.2"/>
+    <rect x="10" y="18" width="88" height="158" rx="12" fill="#0B1115" stroke="#1E293B" stroke-width="1"/>
+    <rect x="38" y="8" width="32" height="4" rx="2" fill="#334155"/>
+    <!-- Phone inner signal wave -->
+    <rect x="22" y="40" width="64" height="58" rx="10" fill="#122127" stroke="#2DD4BF" stroke-opacity="0.3" stroke-width="1"/>
+    <circle cx="54" cy="69" r="14" fill="none" stroke="#2DD4BF" stroke-width="2.5" opacity="0.9"/>
+    <circle cx="54" cy="69" r="5" fill="#99F6E4"/>
+    <rect x="22" y="114" width="64" height="8" rx="4" fill="#1E2D36"/>
+    <rect x="22" y="130" width="44" height="7" rx="3.5" fill="#15222A"/>
+    <rect x="36" y="182" width="36" height="3.5" rx="1.75" fill="#334155"/>
+  </g>
+</svg>

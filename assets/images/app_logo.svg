@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141D24"/>
+      <stop offset="100%" stop-color="#0B0F12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="55%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#2DD4BF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tealFlow" x1="0" y1="0.8" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#99F6E4"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2C36"/>
+      <stop offset="100%" stop-color="#10181E"/>
+    </linearGradient>
+    <linearGradient id="strokeSlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4B6070"/>
+      <stop offset="100%" stop-color="#243038"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app tile base -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#243038" stroke-width="2"/>
+  <circle cx="280" cy="245" r="210" fill="url(#glow)"/>
+
+  <!-- Desktop display frame (back right) -->
+  <rect x="176" y="118" width="256" height="196" rx="28" fill="url(#screenGrad)" stroke="url(#strokeSlate)" stroke-width="8"/>
+  <!-- Desktop stand -->
+  <path d="M266 314 H342 L354 348 H254 Z" fill="#1B262E"/>
+  <rect x="234" y="346" width="140" height="14" rx="7" fill="#2A3A45"/>
+  <!-- Subtle inner desktop highlight -->
+  <rect x="196" y="138" width="216" height="156" rx="16" fill="#0D1419" fill-opacity="0.72"/>
+
+  <!-- Luminous signal flow ribbon connecting phone to desktop -->
+  <path d="M168 292 C214 292, 232 216, 286 216 C322 216, 342 194, 376 194"
+        fill="none" stroke="url(#tealFlow)" stroke-width="22" stroke-linecap="round" opacity="0.22"/>
+  <path d="M168 292 C214 292, 232 216, 286 216 C322 216, 342 194, 376 194"
+        fill="none" stroke="url(#tealFlow)" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="378" cy="194" r="10" fill="#99F6E4"/>
+
+  <!-- Smartphone frame (front left) -->
+  <rect x="82" y="182" width="128" height="224" rx="28" fill="#0E151B" stroke="#5B7384" stroke-width="8"/>
+  <rect x="98" y="206" width="96" height="176" rx="14" fill="url(#screenGrad)"/>
+  <!-- Phone screen subtle teal arc -->
+  <path d="M114 316 C132 308, 144 276, 178 268" fill="none" stroke="url(#tealFlow)" stroke-width="9" stroke-linecap="round"/>
+  <!-- Phone speaker pill -->
+  <rect x="130" y="193" width="32" height="5" rx="2.5" fill="#475569"/>
+  <!-- Phone home bar -->
+  <rect x="128" y="392" width="36" height="4" rx="2" fill="#475569"/>
+</svg>
