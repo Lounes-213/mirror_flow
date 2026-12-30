@@ -1,0 +1,57 @@
+version: 1.0.{build}
+image: Visual Studio 2022
+clone_depth: 1
+branches:
+  only:
+    - main
+
+environment:
+  FLUTTER_HOME: C:\flutter
+  PATH: C:\flutter\bin;$(PATH)
+
+init:
+  # Enable Developer Mode so Flutter Windows plugins can create symlinks.
+  - cmd: reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /t REG_DWORD /f /v "AllowDevelopmentWithoutDevLicense" /d "1"
+
+install:
+  - ps: |
+      $ErrorActionPreference = "Stop"
+      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+      Write-Host "=== Installing Flutter (stable) ==="
+      git clone --depth 1 -b stable https://github.com/flutter/flutter.git $env:FLUTTER_HOME
+      flutter --version
+      flutter config --enable-windows-desktop --no-analytics
+
+      Write-Host "=== Downloading latest Genymobile/scrcpy (win64) ==="
+      $release = Invoke-RestMethod -Uri "https://api.github.com/repos/Genymobile/scrcpy/releases/latest" -Headers @{ "User-Agent" = "MirrorFlow-AppVeyor" }
+      $asset = $release.assets | Where-Object { $_.name -match "win64.*\.zip$" } | Select-Object -First 1
+      if (-not $asset) { throw "Could not find win64 zip in latest scrcpy release." }
+
+      New-Item -ItemType Directory -Force -Path "tools\windows" | Out-Null
+      Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "tools\windows\scrcpy.zip"
+      Expand-Archive -Path "tools\windows\scrcpy.zip" -DestinationPath "tools\windows\tmp" -Force
+      $inner = Get-ChildItem -Path "tools\windows\tmp" -Directory | Select-Object -First 1
+      Move-Item -Path $inner.FullName -Destination "tools\windows\scrcpy"
+      Remove-Item -Recurse -Force "tools\windows\tmp", "tools\windows\scrcpy.zip"
+
+build_script:
+  - ps: |
+      $ErrorActionPreference = "Stop"
+      flutter pub get
+      flutter analyze --no-fatal-infos
+      flutter test
+      flutter build windows --release
+
+      $releaseDir = "build\windows\x64\runner\Release"
+      if (-not (Test-Path "$releaseDir\scrcpy\scrcpy.exe")) {
+        Copy-Item -Path "tools\windows\scrcpy" -Destination "$releaseDir\scrcpy" -Recurse -Force
+      }
+      Compress-Archive -Path "$releaseDir\*" -DestinationPath "mirror_flow-windows.zip" -Force
+      Write-Host "Created mirror_flow-windows.zip ($([math]::Round((Get-Item 'mirror_flow-windows.zip').Length / 1MB, 1)) MB)"
+
+test: off
+
+artifacts:
+  - path: mirror_flow-windows.zip
+    name: mirror_flow-windows
